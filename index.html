@@ -68,7 +68,7 @@
       padding: 0;
     }
 
-    /* Phone Shell (shrinks to phone body on language screen, expands to fullscreen after selecting language) */
+    /* Phone Shell */
     .phone-frame {
       position: relative;
       width: 100%;
@@ -171,7 +171,7 @@
       transform: scale(0.96);
     }
 
-    /* 1. Language Greeting Screen (inside phone body) */
+    /* 1. Language Greeting Screen */
     #langScreen {
       justify-content: space-between;
       align-items: center;
@@ -327,7 +327,7 @@
     .app-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px 14px;
+      gap: 24px 14px;
       justify-items: center;
       padding: 8px 4px;
     }
@@ -393,10 +393,30 @@
       letter-spacing: -0.02em;
     }
 
-    /* Folder Icon for Gallery */
+    .icon-gmail {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .icon-gmail svg {
+      width: 38px;
+      height: 38px;
+    }
+
     .icon-folder {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(254, 205, 211, 0.35);
+      backdrop-filter: blur(14px);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .icon-video-folder {
+      background: rgba(153, 27, 27, 0.26);
+      border: 1px solid rgba(251, 113, 133, 0.45);
       backdrop-filter: blur(14px);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -419,15 +439,14 @@
       background-position: center;
     }
 
+    .folder-mini.video-mini {
+      background: linear-gradient(135deg, #dc2626, #450a0a);
+      color: #ffe4e6;
+    }
+
     .folder-mini.m-count {
       background: rgba(0, 0, 0, 0.45);
       color: #fecdd3;
-    }
-
-    .icon-mail {
-      background: linear-gradient(145deg, #be123c, #4c0519);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      color: #fff5f6;
     }
 
     .app-label {
@@ -464,11 +483,27 @@
       justify-content: center;
       font-size: 1.15rem;
       cursor: pointer;
+      text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dock-btn.dock-gmail {
+      background: #ffffff;
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .dock-btn.dock-gmail svg {
+      width: 26px;
+      height: 26px;
     }
 
     .dock-btn:hover {
       background: rgba(239, 68, 68, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .dock-btn.dock-gmail:hover {
+      background: #fff5f6;
       transform: translateY(-2px);
     }
 
@@ -480,99 +515,117 @@
       margin: 14px auto 0;
     }
 
-    /* 3. Ad-style Popup Modal for Gallery (p1, p2, p3) */
-    .ad-overlay {
+    /* 3. Multi-window Draggable Ad Popups (Images & Videos) */
+    .popup-layer {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(5, 1, 2, 0.82);
-      backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity 0.28s ease;
+      z-index: 60;
+      pointer-events: none;
     }
 
-    .ad-overlay.open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .ad-card {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 26px;
+    .ad-window {
+      position: fixed;
+      width: 256px;
+      border-radius: 20px;
       overflow: hidden;
       background: #140508;
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(220, 38, 38, 0.3);
-      transform: scale(0.88) translateY(18px);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid rgba(251, 113, 133, 0.52);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88), 0 0 28px rgba(220, 38, 38, 0.28);
+      pointer-events: auto;
+      user-select: none;
+      touch-action: none;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ad-overlay.open .ad-card {
-      transform: scale(1) translateY(0);
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.86);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
-    .ad-top-bar {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 5;
+    .ad-drag-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 8px 10px 8px 12px;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.72), rgba(24, 6, 10, 0.94));
+      border-bottom: 1px solid rgba(251, 113, 133, 0.25);
+      cursor: grab;
     }
 
-    .ad-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.68);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #fecdd3;
+    .ad-drag-bar:active {
+      cursor: grabbing;
+    }
+
+    .ad-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffe4e6;
       letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ad-tag {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.35);
+      color: #fecdd3;
+      font-size: 0.62rem;
+    }
+
+    .ad-tag.vid {
+      background: rgba(249, 115, 22, 0.35);
+      color: #fed7aa;
     }
 
     .ad-close {
-      width: 32px;
-      height: 32px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.78rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .ad-close:hover {
       background: #dc2626;
     }
 
-    .ad-stage {
+    .ad-body {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(145deg, #2a0810, #0d0305);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      aspect-ratio: 4 / 5;
+      background: #0b0204;
       overflow: hidden;
     }
 
-    .ad-stage img {
+    .ad-body img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
+    }
+
+    .ad-body video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
     }
 
     .ad-fallback {
@@ -582,75 +635,63 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 14px;
       text-align: center;
-      gap: 10px;
+      gap: 6px;
       background:
         radial-gradient(circle at 30% 30%, rgba(239, 68, 68, 0.35), transparent 60%),
         linear-gradient(155deg, #24070d, #090204);
     }
 
     .ad-fallback-name {
-      font-size: 3rem;
+      font-size: 2rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      background: linear-gradient(135deg, #fff, #fb7185);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #fecdd3;
     }
 
     .ad-fallback-hint {
-      font-size: 0.82rem;
-      color: #fecdd3;
-      max-width: 240px;
-      line-height: 1.5;
+      font-size: 0.72rem;
+      color: #fda4af;
+      line-height: 1.4;
     }
 
-    .ad-controls {
-      display: flex;
+    .popup-toolbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: none;
       align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: #120407;
-      border-top: 1px solid rgba(251, 113, 133, 0.18);
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(18, 4, 8, 0.88);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      pointer-events: auto;
     }
 
-    .ad-nav-btn {
-      padding: 7px 14px;
+    .popup-toolbar.show {
+      display: flex;
+    }
+
+    .tool-btn {
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      background: rgba(220, 38, 38, 0.24);
       color: #fff5f6;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .ad-nav-btn:hover {
+    .tool-btn:hover {
       background: #dc2626;
-    }
-
-    .ad-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .ad-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .ad-dot.active {
-      width: 18px;
-      border-radius: 999px;
-      background: #ef4444;
     }
   </style>
 </head>
@@ -672,7 +713,7 @@
         </div>
       </div>
 
-      <!-- Screen 1: Language Selection Greeting (inside phone body) -->
+      <!-- Screen 1: Language Selection Greeting -->
       <section class="screen" id="langScreen">
         <div class="hello-stack">
           <div class="brand-badge">mozzo · Welcome</div>
@@ -753,23 +794,37 @@
               <span class="app-label" id="labelXhs">小红书</span>
             </a>
 
-            <!-- Image Gallery Folder (p1, p2, p3) -->
-            <button type="button" class="app-item" onclick="openGalleryAd(0)">
+            <!-- Image Gallery Folder (opens 3 separate draggable image popups) -->
+            <button type="button" class="app-item" onclick="openAllImagePopups()">
               <div class="app-icon icon-folder" aria-hidden="true">
-                <div class="folder-mini" style="background-image:url('p1.jpg')">p1</div>
-                <div class="folder-mini" style="background-image:url('p2.jpg')">p2</div>
-                <div class="folder-mini" style="background-image:url('p3.jpg')">p3</div>
+                <div class="folder-mini" style="background-image:url('p1.png')">p1</div>
+                <div class="folder-mini" style="background-image:url('p2.png')">p2</div>
+                <div class="folder-mini" style="background-image:url('p3.png')">p3</div>
                 <div class="folder-mini m-count">3</div>
               </div>
               <span class="app-label" id="labelGallery">图片集</span>
             </button>
 
-            <!-- Contact Mail -->
-            <a class="app-item" href="mailto:mozzo1472580@gmail.com">
-              <div class="app-icon icon-mail" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            <!-- Video Gallery Folder (opens 3 separate draggable video popups: p1.mp4, p2.mp4, p3.mp4) -->
+            <button type="button" class="app-item" onclick="openAllVideoPopups()">
+              <div class="app-icon icon-video-folder" aria-hidden="true">
+                <div class="folder-mini video-mini">▶1</div>
+                <div class="folder-mini video-mini">▶2</div>
+                <div class="folder-mini video-mini">▶3</div>
+                <div class="folder-mini m-count">MP4</div>
+              </div>
+              <span class="app-label" id="labelVideos">视频集</span>
+            </button>
+
+            <!-- Gmail Compose Link -->
+            <a class="app-item" href="https://mail.google.com/mail/?view=cm&fs=1&to=mozzo1472580@gmail.com" target="_blank" rel="noopener noreferrer">
+              <div class="app-icon icon-gmail" aria-hidden="true">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#4285F4" d="M6 16.5V37c0 1.66 1.34 3 3 3h5V22.5L6 16.5z"/>
+                  <path fill="#34A853" d="M34 40h5c1.66 0 3-1.34 3-3V16.5l-8 6V40z"/>
+                  <path fill="#FBBC05" d="M34 22.5l8-6v-3.5c0-3.31-3.78-5.19-6.43-3.2L34 11V22.5z"/>
+                  <path fill="#EA4335" d="M14 22.5V11l10 7.5L34 11v11.5L24 30l-10-7.5z"/>
+                  <path fill="#C5221F" d="M6 13v3.5l8 6V11l-1.57-1.2C9.78 7.81 6 9.69 6 13z"/>
                 </svg>
               </div>
               <span class="app-label" id="labelMail">合作邮箱</span>
@@ -779,9 +834,18 @@
           <!-- Bottom Dock -->
           <div>
             <div class="dock">
-              <button type="button" class="dock-btn" onclick="backToLang()" title="切换语言 / Back to Phone">🌐</button>
-              <button type="button" class="dock-btn" onclick="openGalleryAd(0)" title="图片集">🖼️</button>
-              <a class="dock-btn" href="mailto:mozzo1472580@gmail.com" title="Email">✉️</a>
+              <button type="button" class="dock-btn" onclick="backToLang()" title="切换语言">🌐</button>
+              <button type="button" class="dock-btn" onclick="openAllImagePopups()" title="图片集">🖼️</button>
+              <button type="button" class="dock-btn" onclick="openAllVideoPopups()" title="视频集">🎬</button>
+              <a class="dock-btn dock-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=mozzo1472580@gmail.com" target="_blank" rel="noopener noreferrer" title="Gmail">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#4285F4" d="M6 16.5V37c0 1.66 1.34 3 3 3h5V22.5L6 16.5z"/>
+                  <path fill="#34A853" d="M34 40h5c1.66 0 3-1.34 3-3V16.5l-8 6V40z"/>
+                  <path fill="#FBBC05" d="M34 22.5l8-6v-3.5c0-3.31-3.78-5.19-6.43-3.2L34 11V22.5z"/>
+                  <path fill="#EA4335" d="M14 22.5V11l10 7.5L34 11v11.5L24 30l-10-7.5z"/>
+                  <path fill="#C5221F" d="M6 13v3.5l8 6V11l-1.57-1.2C9.78 7.81 6 9.69 6 13z"/>
+                </svg>
+              </a>
             </div>
             <div class="home-indicator"></div>
           </div>
@@ -790,32 +854,15 @@
     </main>
   </div>
 
-  <!-- Ad-style Popup Modal for Gallery -->
-  <div class="ad-overlay" id="adOverlay" onclick="handleAdBackdrop(event)">
-    <div class="ad-card" role="dialog" aria-modal="true" aria-label="Image Gallery">
-      <div class="ad-top-bar">
-        <span class="ad-badge" id="adBadge">p1 · 1 / 3</span>
-        <button type="button" class="ad-close" onclick="closeGalleryAd()" aria-label="Close">✕</button>
-      </div>
-      <div class="ad-stage">
-        <img id="adImage" src="p1.jpg" alt="p1" onload="hideFallback()" onerror="showFallback()" />
-        <div class="ad-fallback" id="adFallback">
-          <div class="ad-fallback-name" id="adFallbackName">p1</div>
-          <div class="ad-fallback-hint" id="adFallbackHint">
-            将你的图片命名为 <strong>p1.jpg</strong>（或 png / webp）放在与 index.html 同一目录下即可自动显示
-          </div>
-        </div>
-      </div>
-      <div class="ad-controls">
-        <button type="button" class="ad-nav-btn" onclick="stepGallery(-1)" id="btnPrev">← 上一张</button>
-        <div class="ad-dots">
-          <span class="ad-dot active" onclick="openGalleryAd(0)"></span>
-          <span class="ad-dot" onclick="openGalleryAd(1)"></span>
-          <span class="ad-dot" onclick="openGalleryAd(2)"></span>
-        </div>
-        <button type="button" class="ad-nav-btn" onclick="stepGallery(1)" id="btnNext">下一张 →</button>
-      </div>
-    </div>
+  <!-- Separate Draggable Popup Windows Container -->
+  <div class="popup-layer" id="popupLayer" aria-live="polite"></div>
+
+  <!-- Floating Toolbar for Multi-Window Management -->
+  <div class="popup-toolbar" id="popupToolbar">
+    <button type="button" class="tool-btn" onclick="openAllImagePopups()">+ 图片窗</button>
+    <button type="button" class="tool-btn" onclick="openAllVideoPopups()">+ 视频窗</button>
+    <button type="button" class="tool-btn" onclick="tilePopupAds()">排列</button>
+    <button type="button" class="tool-btn" onclick="closeAllPopupAds()">全部关闭</button>
   </div>
 
   <script>
@@ -824,42 +871,53 @@
         greeting: '你好 · mozzo',
         xhs: '小红书',
         gallery: '图片集',
+        videos: '视频集',
         mail: '合作邮箱',
-        prev: '← 上一张',
-        next: '下一张 →',
-        hint: (name) => `将你的图片命名为 <strong>${name}.jpg</strong> 放在与 index.html 同目录下即可自动显示`
+        adTag: 'AD',
+        vidTag: 'MP4',
+        missingImg: (name) => `缺少 ${name}.png / .jpg`,
+        missingVid: (file) => `缺少 ${file}`
       },
       ja: {
         greeting: 'こんにちは · mozzo',
         xhs: '小紅書',
         gallery: '画像フォルダ',
-        mail: 'メール',
-        prev: '← 前へ',
-        next: '次へ →',
-        hint: (name) => `<strong>${name}.jpg</strong> を index.html と同じフォルダに配置すると自動表示されます`
+        videos: '動画フォルダ',
+        mail: 'Gmail',
+        adTag: 'AD',
+        vidTag: 'MP4',
+        missingImg: (name) => `${name} 未検出`,
+        missingVid: (file) => `${file} 未検出`
       },
       en: {
         greeting: 'Hello · mozzo',
         xhs: 'RED',
         gallery: 'Gallery',
-        mail: 'Email',
-        prev: '← Prev',
-        next: 'Next →',
-        hint: (name) => `Place <strong>${name}.jpg</strong> in the same folder as index.html to display it here`
+        videos: 'Videos',
+        mail: 'Gmail',
+        adTag: 'AD',
+        vidTag: 'MP4',
+        missingImg: (name) => `Missing ${name}`,
+        missingVid: (file) => `Missing ${file}`
       }
     };
 
-    const GALLERY_ITEMS = [
-      { name: 'p1', candidates: ['p1.jpg', 'p1.png', 'p1.webp'] },
-      { name: 'p2', candidates: ['p2.jpg', 'p2.png', 'p2.webp'] },
-      { name: 'p3', candidates: ['p3.jpg', 'p3.png', 'p3.webp'] }
+    const IMAGE_ITEMS = [
+      { id: 'img-p1', name: 'p1', candidates: ['p1.png', 'p1.PNG', 'p1.jpg', 'p1.webp'] },
+      { id: 'img-p2', name: 'p2', candidates: ['p2.png', 'p2.PNG', 'p2.jpg', 'p2.webp'] },
+      { id: 'img-p3', name: 'p3', candidates: ['p3.png', 'p3.PNG', 'p3.jpg', 'p3.webp'] }
+    ];
+
+    const VIDEO_ITEMS = [
+      { id: 'vid-p1', name: 'p1.mp4', src: 'p1.mp4' },
+      { id: 'vid-p2', name: 'p2.mp4', src: 'p2.mp4' },
+      { id: 'vid-p3', name: 'p3.mp4', src: 'p3.mp4' }
     ];
 
     let currentLang = 'zh';
-    let currentIndex = 0;
-    let candidateIdx = 0;
+    let topZ = 70;
 
-    // Cycle greeting text on welcome screen
+    // Greeting cycle
     const greetings = ['你好', 'こんにちは', 'Hello'];
     let gIdx = 0;
     setInterval(() => {
@@ -880,10 +938,7 @@
       const timeStr = `${hh}:${mm}`;
       document.getElementById('statusTime').textContent = timeStr;
       document.getElementById('homeClock').textContent = timeStr;
-      const y = now.getFullYear();
-      const mo = now.getMonth() + 1;
-      const d = now.getDate();
-      document.getElementById('homeDate').textContent = `${y}/${mo}/${d} · mozzo`;
+      document.getElementById('homeDate').textContent = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} · mozzo`;
     }
     updateClock();
     setInterval(updateClock, 15000);
@@ -895,76 +950,242 @@
       document.getElementById('homeGreetingPill').textContent = t.greeting;
       document.getElementById('labelXhs').textContent = t.xhs;
       document.getElementById('labelGallery').textContent = t.gallery;
+      document.getElementById('labelVideos').textContent = t.videos;
       document.getElementById('labelMail').textContent = t.mail;
-      document.getElementById('btnPrev').textContent = t.prev;
-      document.getElementById('btnNext').textContent = t.next;
 
-      // Expand phone body to fullscreen smoothly
       document.getElementById('stage').classList.add('is-fullscreen');
       document.getElementById('langScreen').classList.add('hidden');
       document.getElementById('homeScreen').classList.remove('hidden');
     }
 
     function backToLang() {
-      // Return to phone body view
+      closeAllPopupAds();
       document.getElementById('stage').classList.remove('is-fullscreen');
       document.getElementById('homeScreen').classList.add('hidden');
       document.getElementById('langScreen').classList.remove('hidden');
     }
 
-    // Gallery Ad Popup Logic
-    function openGalleryAd(idx) {
-      currentIndex = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
-      candidateIdx = 0;
-      renderGallerySlide();
-      document.getElementById('adOverlay').classList.add('open');
+    function getDefaultPosition(slotIndex) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cardW = Math.min(256, vw - 24);
+      const offsets = [
+        { left: Math.max(12, vw * 0.08), top: Math.max(64, vh * 0.10) },
+        { left: Math.max(12, vw * 0.45), top: Math.max(96, vh * 0.22) },
+        { left: Math.max(12, vw * 0.22), top: Math.max(130, vh * 0.36) },
+        { left: Math.max(12, vw * 0.62), top: Math.max(150, vh * 0.46) },
+        { left: Math.max(12, vw * 0.14), top: Math.max(190, vh * 0.56) },
+        { left: Math.max(12, vw * 0.48), top: Math.max(210, vh * 0.62) }
+      ];
+      const o = offsets[slotIndex % offsets.length];
+      return {
+        left: Math.min(vw - cardW - 12, Math.max(12, o.left)),
+        top: Math.min(vh - 280, Math.max(48, o.top))
+      };
     }
 
-    function renderGallerySlide() {
-      const item = GALLERY_ITEMS[currentIndex];
-      const imgEl = document.getElementById('adImage');
-      document.getElementById('adBadge').textContent = `${item.name} · ${currentIndex + 1} / ${GALLERY_ITEMS.length}`;
-      document.getElementById('adFallbackName').textContent = item.name;
-      document.getElementById('adFallbackHint').innerHTML = I18N[currentLang].hint(item.name);
+    function makeDraggable(win, handle) {
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
 
-      document.querySelectorAll('.ad-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === currentIndex);
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.ad-close')) return;
+        dragging = true;
+        win.style.zIndex = ++topZ;
+        const rect = win.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        handle.setPointerCapture(e.pointerId);
       });
 
-      document.getElementById('adFallback').style.display = 'none';
-      imgEl.style.display = 'block';
-      imgEl.alt = item.name;
-      imgEl.src = item.candidates[candidateIdx];
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const maxLeft = Math.max(8, window.innerWidth - win.offsetWidth - 8);
+        const maxTop = Math.max(48, window.innerHeight - win.offsetHeight - 8);
+        win.style.left = `${Math.min(maxLeft, Math.max(8, origLeft + dx))}px`;
+        win.style.top = `${Math.min(maxTop, Math.max(48, origTop + dy))}px`;
+      });
+
+      const stopDrag = () => { dragging = false; };
+      handle.addEventListener('pointerup', stopDrag);
+      handle.addEventListener('pointercancel', stopDrag);
     }
 
-    function hideFallback() {
-      document.getElementById('adFallback').style.display = 'none';
-      document.getElementById('adImage').style.display = 'block';
-    }
-
-    function showFallback() {
-      const item = GALLERY_ITEMS[currentIndex];
-      candidateIdx++;
-      if (candidateIdx < item.candidates.length) {
-        document.getElementById('adImage').src = item.candidates[candidateIdx];
-        return;
+    function createImagePopup(item, slotIndex) {
+      const existing = document.getElementById(`win-${item.id}`);
+      if (existing) {
+        existing.style.zIndex = ++topZ;
+        return existing;
       }
-      document.getElementById('adImage').style.display = 'none';
-      document.getElementById('adFallback').style.display = 'flex';
+
+      const win = document.createElement('div');
+      win.className = 'ad-window';
+      win.id = `win-${item.id}`;
+      win.dataset.slot = String(slotIndex);
+      win.style.zIndex = ++topZ;
+
+      const pos = getDefaultPosition(slotIndex);
+      win.style.left = `${pos.left}px`;
+      win.style.top = `${pos.top}px`;
+
+      const t = I18N[currentLang];
+      win.innerHTML = `
+        <div class="ad-drag-bar">
+          <div class="ad-title">
+            <span class="ad-tag">${t.adTag}</span>
+            <span>${item.name}</span>
+          </div>
+          <button type="button" class="ad-close" aria-label="Close ${item.name}">✕</button>
+        </div>
+        <div class="ad-body">
+          <img alt="${item.name}" />
+          <div class="ad-fallback" style="display:none;">
+            <div class="ad-fallback-name">${item.name}</div>
+            <div class="ad-fallback-hint">${t.missingImg(item.name)}</div>
+          </div>
+        </div>
+      `;
+
+      const img = win.querySelector('img');
+      const fallback = win.querySelector('.ad-fallback');
+      let cIdx = 0;
+      const tryLoad = () => {
+        if (cIdx >= item.candidates.length) {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+          return;
+        }
+        img.src = item.candidates[cIdx];
+      };
+      img.onload = () => {
+        fallback.style.display = 'none';
+        img.style.display = 'block';
+      };
+      img.onerror = () => {
+        cIdx++;
+        tryLoad();
+      };
+      tryLoad();
+
+      win.querySelector('.ad-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        win.remove();
+        syncToolbar();
+      });
+
+      win.addEventListener('pointerdown', () => {
+        win.style.zIndex = ++topZ;
+      });
+
+      makeDraggable(win, win.querySelector('.ad-drag-bar'));
+      document.getElementById('popupLayer').appendChild(win);
+      return win;
     }
 
-    function stepGallery(delta) {
-      openGalleryAd(currentIndex + delta);
-    }
-
-    function closeGalleryAd() {
-      document.getElementById('adOverlay').classList.remove('open');
-    }
-
-    function handleAdBackdrop(e) {
-      if (e.target.id === 'adOverlay') {
-        closeGalleryAd();
+    function createVideoPopup(item, slotIndex) {
+      const existing = document.getElementById(`win-${item.id}`);
+      if (existing) {
+        existing.style.zIndex = ++topZ;
+        return existing;
       }
+
+      const win = document.createElement('div');
+      win.className = 'ad-window';
+      win.id = `win-${item.id}`;
+      win.dataset.slot = String(slotIndex);
+      win.style.zIndex = ++topZ;
+
+      const pos = getDefaultPosition(slotIndex);
+      win.style.left = `${pos.left}px`;
+      win.style.top = `${pos.top}px`;
+
+      const t = I18N[currentLang];
+      win.innerHTML = `
+        <div class="ad-drag-bar">
+          <div class="ad-title">
+            <span class="ad-tag vid">${t.vidTag}</span>
+            <span>${item.name}</span>
+          </div>
+          <button type="button" class="ad-close" aria-label="Close ${item.name}">✕</button>
+        </div>
+        <div class="ad-body">
+          <video src="${item.src}" controls playsinline preload="metadata"></video>
+          <div class="ad-fallback" style="display:none;">
+            <div class="ad-fallback-name">${item.name}</div>
+            <div class="ad-fallback-hint">${t.missingVid(item.name)}</div>
+          </div>
+        </div>
+      `;
+
+      const video = win.querySelector('video');
+      const fallback = win.querySelector('.ad-fallback');
+      video.addEventListener('error', () => {
+        video.style.display = 'none';
+        fallback.style.display = 'flex';
+      });
+
+      win.querySelector('.ad-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        video.pause();
+        win.remove();
+        syncToolbar();
+      });
+
+      win.addEventListener('pointerdown', () => {
+        win.style.zIndex = ++topZ;
+      });
+
+      makeDraggable(win, win.querySelector('.ad-drag-bar'));
+      document.getElementById('popupLayer').appendChild(win);
+      return win;
+    }
+
+    function openAllImagePopups() {
+      IMAGE_ITEMS.forEach((item, idx) => {
+        const win = createImagePopup(item, idx);
+        const pos = getDefaultPosition(idx);
+        win.style.left = `${pos.left}px`;
+        win.style.top = `${pos.top}px`;
+      });
+      syncToolbar();
+    }
+
+    function openAllVideoPopups() {
+      VIDEO_ITEMS.forEach((item, idx) => {
+        const win = createVideoPopup(item, idx + 3);
+        const pos = getDefaultPosition(idx + 3);
+        win.style.left = `${pos.left}px`;
+        win.style.top = `${pos.top}px`;
+      });
+      syncToolbar();
+    }
+
+    function tilePopupAds() {
+      document.querySelectorAll('.ad-window').forEach((win, i) => {
+        const slot = Number(win.dataset.slot || i);
+        const pos = getDefaultPosition(slot);
+        win.style.left = `${pos.left}px`;
+        win.style.top = `${pos.top}px`;
+        win.style.zIndex = ++topZ;
+      });
+    }
+
+    function closeAllPopupAds() {
+      document.querySelectorAll('.ad-window video').forEach(v => v.pause());
+      document.getElementById('popupLayer').innerHTML = '';
+      syncToolbar();
+    }
+
+    function syncToolbar() {
+      const count = document.querySelectorAll('.ad-window').length;
+      document.getElementById('popupToolbar').classList.toggle('show', count > 0);
     }
   </script>
 </body>
